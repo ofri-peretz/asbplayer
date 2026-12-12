@@ -67,6 +67,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { DictionaryProvider } from '@project/common/dictionary-db';
 import type Binding from '@/services/binding';
 import { extensionBackgroundClipboardWrite } from '@/services/clipboard';
+import { send, request } from '@project/extension/src/services/messaging';
 
 const BOUNDING_BOX_PADDING = 25;
 
@@ -107,7 +108,7 @@ class VideoFetcher implements Fetcher {
             },
             src: this.videoSrcCB(),
         };
-        return browser.runtime.sendMessage(httpPostCommand);
+        return request(httpPostCommand, { timeoutMs: null }); // AnkiConnect can wait for the user
     }
 }
 
@@ -563,7 +564,7 @@ export default class SubtitleController {
             },
             src: this.context.registeredVideoSrc,
         };
-        void browser.runtime.sendMessage(command);
+        send(command);
         if (this.refreshCurrentSubtitle) this.refreshShowingSubtitles();
         if (tokenSelection) {
             this.selectToken(tokenSelection.location, { ...tokenSelection.options, focusContainer: false });
@@ -875,7 +876,7 @@ export default class SubtitleController {
                 src: this.context.registeredVideoSrc,
             };
 
-            void browser.runtime.sendMessage(command);
+            send(command);
         }
 
         void this.onOffsetChange?.(offset, previousOffset);

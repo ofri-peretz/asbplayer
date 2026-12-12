@@ -14,6 +14,7 @@ import { DefaultKeyBinder } from '@project/common/key-binder';
 import { findAdjacentTokenJumpMatch } from '@project/common/annotations/token-navigation';
 import type { TokenSelectionLocation } from '@project/common/annotations/token-navigation';
 import type Binding from '@project/extension/src/services/binding';
+import { send } from '@project/extension/src/services/messaging';
 
 type Unbinder = (() => void) | false;
 
@@ -220,7 +221,7 @@ export default class KeyBindings {
                     src: context.registeredVideoSrc,
                 };
 
-                void browser.runtime.sendMessage(toggleSubtitlesCommand);
+                send(toggleSubtitlesCommand);
             },
             () => context.subtitleController.subtitles.length === 0,
             true
@@ -265,7 +266,7 @@ export default class KeyBindings {
                     src: context.registeredVideoSrc,
                 };
 
-                void browser.runtime.sendMessage(command);
+                send(command);
             },
             () => false,
             true
@@ -353,7 +354,7 @@ export default class KeyBindings {
                     },
                     src: context.registeredVideoSrc,
                 };
-                void browser.runtime.sendMessage(command);
+                send(command);
             },
             () => context.subtitleController.subtitles.length === 0,
             true
@@ -422,7 +423,7 @@ export default class KeyBindings {
                             },
                             src: context.registeredVideoSrc,
                         };
-                        void browser.runtime.sendMessage(settingsUpdatedCommand);
+                        send(settingsUpdatedCommand);
                     })
                     .catch((error) => asbError('key-bindings', error));
             },
@@ -449,7 +450,7 @@ export default class KeyBindings {
                             },
                             src: context.registeredVideoSrc,
                         };
-                        void browser.runtime.sendMessage(settingsUpdatedCommand);
+                        send(settingsUpdatedCommand);
                     })
                     .catch((error) => asbError('key-bindings', error));
             },
