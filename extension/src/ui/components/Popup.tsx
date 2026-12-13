@@ -316,6 +316,7 @@ const Popup = ({
                             extensionSupportsSubtitleListCustomization
                             extensionSupportsUpdateLastWithSameSubtitleText
                             extensionSupportsUpdateLastSentenceWithSameSubtitleText
+                            extensionSupportsCustomFieldTemplates
                             extensionSupportsAnimatedImageCapture={!isFirefoxBuild}
                             forceVerticalTabs={false}
                             anki={anki}
