@@ -882,6 +882,7 @@
     },
     "customFieldtemplate": {
         "title": "{{name}} template",
-        "template": "Template"
+        "template": "Template",
+        "requires": "Requires: {{values}}"
     }
 }
